@@ -1,0 +1,29 @@
+import type { Metadata, Viewport } from "next";
+import { RegisterServiceWorker } from "@/components/pwa/RegisterServiceWorker";
+import { brand } from "@/lib/brand";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: brand.name, template: `%s · ${brand.shortName}` },
+  description: brand.description,
+  appleWebApp: { capable: true, title: brand.shortName, statusBarStyle: "black-translucent" },
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+};
+
+export const viewport: Viewport = {
+  themeColor: brand.background,
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR">
+      <body className="min-h-dvh antialiased">
+        {children}
+        <RegisterServiceWorker />
+      </body>
+    </html>
+  );
+}
