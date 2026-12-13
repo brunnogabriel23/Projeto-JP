@@ -65,6 +65,8 @@ export function MatchDesk({ initial }: { initial: MatchData }) {
   const onPitch = squad.filter((p) => !out.has(p.id) && !sentOff.has(p.id) && (entered.has(p.id) || mine.some((l) => l.player_id === p.id && l.role === "titular")));
   const bench = squad.filter((p) => !entered.has(p.id) && !out.has(p.id) && mine.some((l) => l.player_id === p.id && l.role === "reserva"));
   const anyone = squad.filter((p) => p.active || inLineup(p.id));
+  // quem já saiu (substituído) continua no banco e pode levar cartão
+  const gone = squad.filter((p) => out.has(p.id) && !sentOff.has(p.id));
 
   function record(event: Omit<NewEvent, "match_id">, message: string) {
     setError("");
@@ -306,7 +308,7 @@ export function MatchDesk({ initial }: { initial: MatchData }) {
       {flow?.kind === "card" && (
         <Sheet title={`${eventLabel[flow.type]} para quem?`} onClose={() => setFlow(null)}>
           {picker(
-            [...onPitch, ...bench],
+            [...onPitch, ...bench, ...gone],
             (id) => {
               const second = flow.type === "cartao_amarelo" && events.some((e) => e.type === "cartao_amarelo" && e.player_id === id);
               record({ team_id: club.id, type: second ? "segundo_amarelo" : flow.type, player_id: id }, second ? "2º amarelo: expulso" : "Cartão registrado");

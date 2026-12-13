@@ -6,7 +6,7 @@ import { type MatchData, sortEvents } from "@/lib/data/matches";
 import { minuteText } from "@/lib/utils/clock";
 import { formatDate } from "@/lib/utils/dates";
 
-const loadImage = (src: string | null) =>
+export const loadImage = (src: string | null) =>
   new Promise<HTMLImageElement | null>((resolve) => {
     if (!src) return resolve(null);
     const img = new Image();

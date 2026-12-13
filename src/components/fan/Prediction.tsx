@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SharePrediction } from "@/components/fan/PredictionCard";
 import { Card } from "@/components/ui";
 import { useNow } from "@/hooks/useNow";
 import type { MatchData } from "@/lib/data/matches";
@@ -79,6 +80,7 @@ export function Prediction({ data }: { data: MatchData }) {
         <p className="mt-2 text-muted">Palpites encerrados.</p>
       )}
       {message && <p role="status" className="mt-2 text-sm font-bold">{message}</p>}
+      {saved && match.status === "pre_jogo" && <SharePrediction match={match} nickname={nickname.trim()} score={saved} />}
       <Link href="/bolao" className="mt-3 block text-sm font-bold text-accent underline">Ver ranking</Link>
     </Card>
   );

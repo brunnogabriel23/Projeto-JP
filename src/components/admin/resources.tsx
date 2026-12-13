@@ -84,6 +84,8 @@ const resources: Resource[] = [
       { name: "player_id", label: "Jogador", from: { table: "players", label: "nickname" }, required: true },
       { name: "past_goals", label: "Gols antes do app", type: "number", required: true, default: 0 },
       { name: "past_games", label: "Jogos antes do app", type: "number", required: true, default: 0 },
+      { name: "past_assists", label: "Assistências antes do app", type: "number", required: true, default: 0 },
+      { name: "past_mvp", label: "Prêmios de Craque do Jogo antes do app", type: "number", required: true, default: 0 },
     ],
   },
   {
