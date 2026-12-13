@@ -2,6 +2,7 @@ import { Card, EmptyState } from "@/components/ui";
 import { Tabs } from "@/components/ui/Tabs";
 import type { MatchData } from "@/lib/data/matches";
 import { formations } from "@/lib/utils/formations";
+import { MarksLegend, PlayerMarks } from "./MatchIcons";
 
 const reason = { lesao: "Lesão", suspensao: "Suspensão", outro: "Fora" } as const;
 
@@ -35,7 +36,7 @@ function TeamLineup({ data, club }: { data: MatchData; club: MatchData["match"][
       <Card>
         <h3 className="font-black">{club.name}: quem jogou</h3>
         <ul className="mt-2 divide-y divide-line">
-          {mine.map((l) => <li key={l.player_id} className="py-2">{player(l.player_id)?.nickname}</li>)}
+          {mine.map((l) => <li key={l.player_id} className="flex items-center gap-2 py-2">{player(l.player_id)?.nickname}<PlayerMarks playerId={l.player_id} events={events} /></li>)}
         </ul>
       </Card>
     );
@@ -58,7 +59,10 @@ function TeamLineup({ data, club }: { data: MatchData; club: MatchData["match"][
             const left = events.some((e) => e.type === "substituicao" && e.player_out_id === l.player_id);
             return (
               <li key={l.player_id} className="absolute flex w-20 -translate-x-1/2 translate-y-1/2 flex-col items-center" style={{ left: `${x}%`, bottom: `${y}%` }}>
-                <span className={`flex size-10 items-center justify-center rounded-full border-2 border-black text-base font-black text-black ${club.is_own_club ? "bg-primary" : "bg-white"}`}>{p?.shirt_number}</span>
+                <span className="relative">
+                  <span className={`flex size-10 items-center justify-center rounded-full border-2 border-black text-base font-black text-black ${club.is_own_club ? "bg-primary" : "bg-white"}`}>{p?.shirt_number}</span>
+                  <PlayerMarks playerId={l.player_id} events={events} className="absolute -top-2 left-[72%] z-10 w-16 flex-wrap" />
+                </span>
                 <span className="mt-0.5 max-w-full truncate rounded bg-black/80 px-1 text-xs font-bold">
                   {p?.nickname}{l.is_captain ? " (C)" : ""}{left ? " ↓" : ""}
                 </span>
@@ -67,6 +71,7 @@ function TeamLineup({ data, club }: { data: MatchData; club: MatchData["match"][
           })}
         </ul>
       </div>
+      <MarksLegend />
       {club.is_own_club && match.coach_name && <Card><p><span className="text-muted">Técnico:</span> <strong>{match.coach_name}</strong></p></Card>}
       {bench.length > 0 && (
         <Card>
@@ -75,7 +80,7 @@ function TeamLineup({ data, club }: { data: MatchData; club: MatchData["match"][
             {bench.map((l) => {
               const p = player(l.player_id);
               const entered = events.some((e) => e.type === "substituicao" && e.player_in_id === l.player_id);
-              return <li key={l.player_id}><strong className="text-accent">{p?.shirt_number}</strong> {p?.nickname}{entered && <span className="text-win"> ↑</span>}</li>;
+              return <li key={l.player_id}><span className="flex items-center gap-1.5"><strong className="text-accent">{p?.shirt_number}</strong> {p?.nickname}{entered && <span className="text-win">↑</span>}<PlayerMarks playerId={l.player_id} events={events} /></span></li>;
             })}
           </ul>
         </Card>

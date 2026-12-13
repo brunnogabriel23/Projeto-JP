@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { AthleteList, Scorers } from "@/components/content/Athletes";
+import { AthleteList, Leaders, Scorers } from "@/components/content/Athletes";
 import { StandingsTable } from "@/components/content/StandingsTable";
 import { MatchCard } from "@/components/match/MatchCard";
 import { EmptyState, PageTitle } from "@/components/ui";
@@ -49,6 +49,7 @@ export default async function CampeonatosPage() {
             { id: "jogos", label: "Jogos", content: games.length ? games.map((m) => <MatchCard key={m.id} match={m} />) : <EmptyState title="Nenhum jogo cadastrado" text="Os jogos aparecem aqui." /> },
             { id: "atletas", label: "Atletas", content: <AthleteList athletes={squad} /> },
             { id: "artilheiros", label: "Artilheiros", content: <Scorers athletes={squad} /> },
+            { id: "destaques", label: "Destaques", content: <Leaders athletes={squad} /> },
             ...(rows.some((r) => (r.played ?? 0) > 0) ? [{ id: "tabela", label: "Tabela", content: <StandingsTable rows={rows} /> }] : []),
           ]}
         />

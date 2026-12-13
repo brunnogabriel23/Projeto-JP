@@ -63,7 +63,7 @@ export async function getMatchData(db: Client, id: string) {
     db.from("match_momentum").select("*").eq("match_id", id).order("half").order("bucket_start"),
     db.from("players").select("*").in("team_id", teamIds).order("shirt_number"),
     db.from("player_absences").select("*, player:players!inner(team_id)").in("player.team_id", teamIds),
-    db.rpc("get_head_to_head", { p_team_a: match.home_team_id, p_team_b: match.away_team_id, p_limit: 5 }),
+    db.rpc("get_head_to_head", { p_team_a: match.home_team_id, p_team_b: match.away_team_id, p_limit: 50 }),
     db.from("media").select("*").eq("match_id", id).order("sort_order"),
   ]);
   const failed = [events, lineups, stats, momentum, players, absences, h2h, media].find((r) => r.error);

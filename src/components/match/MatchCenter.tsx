@@ -10,7 +10,7 @@ import { useLiveMatch } from "@/hooks/useLiveMatch";
 import type { MatchData } from "@/lib/data/matches";
 import { statusLabel } from "@/lib/utils/clock";
 import { whatsappUrl } from "@/lib/utils/links";
-import { Broadcast, Gallery, HeadToHead } from "./Extras";
+import { Broadcast, Confrontos, Gallery, HeadToHead } from "./Extras";
 import { GoalCelebration } from "./GoalCelebration";
 import { SoundToggle } from "./SoundToggle";
 import { Lineups } from "./Lineups";
@@ -50,9 +50,10 @@ export function MatchCenter({ initial }: { initial: MatchData }) {
           { id: "numeros", label: "Estatísticas", content: <><Stats data={data} /><HeadToHead data={data} /></> },
           {
             id: "torcida",
-            label: "Torcida",
+            label: "Bolão",
             content: <><Prediction data={data} /><Ratings data={data} /><Gallery items={data.media} /></>,
           },
+          { id: "confrontos", label: "Confrontos", content: <Confrontos data={data} /> },
         ]}
       />
     </div>

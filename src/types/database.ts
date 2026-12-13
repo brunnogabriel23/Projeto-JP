@@ -559,9 +559,9 @@ export type Database = {
         Relationships: [];
       };
       competition_players: {
-        Row: { competition_id: string; player_id: string; past_goals: number; past_games: number }
-        Insert: { competition_id: string; player_id: string; past_goals?: number; past_games?: number }
-        Update: { competition_id?: string; player_id?: string; past_goals?: number; past_games?: number }
+        Row: { competition_id: string; player_id: string; past_goals: number; past_games: number; past_assists: number; past_mvp: number }
+        Insert: { competition_id: string; player_id: string; past_goals?: number; past_games?: number; past_assists?: number; past_mvp?: number }
+        Update: { competition_id?: string; player_id?: string; past_goals?: number; past_games?: number; past_assists?: number; past_mvp?: number }
         Relationships: [
           { foreignKeyName: "competition_players_player_id_fkey"; columns: ["player_id"]; isOneToOne: false; referencedRelation: "players"; referencedColumns: ["id"] },
           { foreignKeyName: "competition_players_competition_id_fkey"; columns: ["competition_id"]; isOneToOne: false; referencedRelation: "competitions"; referencedColumns: ["id"] },
@@ -880,6 +880,7 @@ export type Database = {
       get_favorite_partial: { Args: Record<PropertyKey, never>; Returns: { player_id: string; fans: number }[] };
       close_fan_season: { Args: Record<PropertyKey, never>; Returns: number };
       get_favorite_results: { Args: Record<PropertyKey, never>; Returns: { season: number; player_id: string; fans: number }[] };
+      get_craque_awards: { Args: Record<PropertyKey, never>; Returns: { competition_id: string; player_id: string; awards: number }[] };
       get_exact_ranking: { Args: { p_limit?: number }; Returns: { user_id: string; nickname: string; exact_hits: number; guesses: number }[] };
       get_fan_ranking: { Args: { p_limit?: number }; Returns: { user_id: string; nickname: string; total_points: number; exact_hits: number; guesses: number }[] };
       get_head_to_head: {
