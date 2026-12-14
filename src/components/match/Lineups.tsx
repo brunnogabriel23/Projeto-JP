@@ -60,7 +60,17 @@ function TeamLineup({ data, club }: { data: MatchData; club: MatchData["match"][
             return (
               <li key={l.player_id} className="absolute flex w-20 -translate-x-1/2 translate-y-1/2 flex-col items-center" style={{ left: `${x}%`, bottom: `${y}%` }}>
                 <span className="relative">
-                  <span className={`flex size-10 items-center justify-center rounded-full border-2 border-black text-base font-black text-black ${club.is_own_club ? "bg-primary" : "bg-white"}`}>{p?.shirt_number}</span>
+                  {p?.photo_url ? (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.photo_url} alt={p.nickname} loading="lazy" className={`size-11 rounded-full border-2 bg-neutral-800 object-cover ${club.is_own_club ? "border-primary" : "border-white"}`} />
+                      {p.shirt_number != null && (
+                        <span className="absolute -bottom-1 -left-1.5 flex min-w-5 items-center justify-center rounded-full border border-black bg-black px-1 text-[11px] font-black leading-5 text-white">{p.shirt_number}</span>
+                      )}
+                    </>
+                  ) : (
+                    <span className={`flex size-10 items-center justify-center rounded-full border-2 border-black text-base font-black text-black ${club.is_own_club ? "bg-primary" : "bg-white"}`}>{p?.shirt_number}</span>
+                  )}
                   <PlayerMarks playerId={l.player_id} events={events} className="absolute -top-2 left-[72%] z-10 w-16 flex-wrap" />
                 </span>
                 <span className="mt-0.5 max-w-full truncate rounded bg-black/80 px-1 text-xs font-bold">
