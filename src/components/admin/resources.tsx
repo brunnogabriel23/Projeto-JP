@@ -142,11 +142,32 @@ const gallery: Resource = {
   ],
 };
 
+const signings: Resource = {
+  table: "signings", title: "Contratação", order: "signed_at",
+  prepare: (v) => {
+    if (v.signed_at) return v;
+    const rest = { ...v };
+    delete rest.signed_at;
+    return rest;
+  },
+  describe: (r, n) => `${s(r.player_name)}${r.competition_id ? ` · ${n("competition_id", r.competition_id)}` : ""}${r.published ? "" : " · oculta"}`,
+  fields: [
+    { name: "player_name", label: "Nome do atleta", required: true },
+    { name: "position", label: "Posição", type: "select", options: [["Goleiro", "Goleiro"], ["Lateral", "Lateral"], ["Zagueiro", "Zagueiro"], ["Volante", "Volante"], ["Meia", "Meia"], ["Atacante", "Atacante"]] },
+    { name: "photo_url", label: "Foto", type: "image", bucket: "noticias" },
+    { name: "competition_id", label: "Campeonato para o qual foi contratado", from: { table: "competitions", label: "name" } },
+    { name: "note", label: "Texto curto (aparece na tela cheia)", type: "textarea" },
+    { name: "signed_at", label: "Data do anúncio (vazio = agora; a faixa mostra por 7 dias)", type: "datetime" },
+    { name: "published", label: "Mostrar na faixa", type: "checkbox", default: true },
+  ],
+};
+
 export function Newsroom() {
   return (
     <Tabs
       tabs={[
         { id: "news", label: "Notícias", content: <CrudManager key="news" resource={news} /> },
+        { id: "signings", label: "Contratações", content: <CrudManager key="signings" resource={signings} /> },
         { id: "media", label: "Galeria", content: <CrudManager key="media" resource={gallery} /> },
       ]}
     />

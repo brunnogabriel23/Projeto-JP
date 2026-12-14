@@ -55,3 +55,8 @@ html.splash-on .splash { display: flex; }
 @keyframes splash-fade { to { opacity: 1; } }
 @keyframes splash-load { to { width: 100%; } }
 @keyframes splash-out { to { opacity: 0; transform: scale(1.08); } }
+
+/* barra de progresso da contratação aberta em tela cheia */
+.jp-story-bar{width:0;animation:jp-story 6s linear forwards}
+@keyframes jp-story{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.jp-story-bar{width:100%;animation:none}}

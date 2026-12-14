@@ -408,6 +408,44 @@ export type Database = {
           { foreignKeyName: "news_match_id_fkey"; columns: ["match_id"]; isOneToOne: false; referencedRelation: "matches"; referencedColumns: ["id"] },
         ];
       };
+      signings: {
+        Row: {
+          id: string
+          player_name: string
+          position: string | null
+          photo_url: string | null
+          competition_id: string | null
+          note: string | null
+          published: boolean
+          signed_at: string
+          created_at: string
+        };
+        Insert: {
+          id?: string
+          player_name: string
+          position?: string | null
+          photo_url?: string | null
+          competition_id?: string | null
+          note?: string | null
+          published?: boolean
+          signed_at?: string
+          created_at?: string
+        };
+        Update: {
+          id?: string
+          player_name?: string
+          position?: string | null
+          photo_url?: string | null
+          competition_id?: string | null
+          note?: string | null
+          published?: boolean
+          signed_at?: string
+          created_at?: string
+        };
+        Relationships: [
+          { foreignKeyName: "signings_competition_id_fkey"; columns: ["competition_id"]; isOneToOne: false; referencedRelation: "competitions"; referencedColumns: ["id"] },
+        ];
+      };
       notification_outbox: {
         Row: {
           id: string
