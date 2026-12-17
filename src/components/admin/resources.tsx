@@ -119,6 +119,7 @@ export function Registry() {
 
 const news: Resource = {
   table: "news", title: "Notícia", order: "created_at",
+  afterSave: () => { void fetch("/api/push/dispatch", { method: "POST" }).catch(() => {}); },
   describe: (r) => `${r.published ? "" : "[rascunho] "}${s(r.title)}`,
   prepare: (v, isNew) => (isNew ? { ...v, slug: `${slugify(s(v.title))}-${Date.now().toString(36)}` } : v),
   fields: [
@@ -128,6 +129,7 @@ const news: Resource = {
     { name: "content", label: "Texto", type: "textarea", required: true },
     { name: "cover_url", label: "Foto de capa", type: "image", bucket: "noticias" },
     { name: "published", label: "Publicada", type: "checkbox" },
+    { name: "featured", label: "Destaque: avisar os torcedores (notificação ao publicar)", type: "checkbox" },
   ],
 };
 
@@ -144,6 +146,7 @@ const gallery: Resource = {
 
 const signings: Resource = {
   table: "signings", title: "Contratação", order: "signed_at",
+  afterSave: () => { void fetch("/api/push/dispatch", { method: "POST" }).catch(() => {}); },
   prepare: (v) => {
     if (v.signed_at) return v;
     const rest = { ...v };
@@ -159,6 +162,7 @@ const signings: Resource = {
     { name: "note", label: "Texto curto (aparece na tela cheia)", type: "textarea" },
     { name: "signed_at", label: "Data do anúncio (vazio = agora; a faixa mostra por 7 dias)", type: "datetime" },
     { name: "published", label: "Mostrar na faixa", type: "checkbox", default: true },
+    { name: "notify", label: "Avisar os torcedores (notificação)", type: "checkbox", default: true },
   ],
 };
 

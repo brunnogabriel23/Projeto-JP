@@ -369,6 +369,7 @@ export type Database = {
           match_id: string | null
           author_id: string | null
           published: boolean
+          featured: boolean
           published_at: string | null
           created_at: string
           updated_at: string
@@ -384,6 +385,7 @@ export type Database = {
           match_id?: string | null
           author_id?: string | null
           published?: boolean
+          featured?: boolean
           published_at?: string | null
           created_at?: string
           updated_at?: string
@@ -399,6 +401,7 @@ export type Database = {
           match_id?: string | null
           author_id?: string | null
           published?: boolean
+          featured?: boolean
           published_at?: string | null
           created_at?: string
           updated_at?: string
@@ -417,6 +420,7 @@ export type Database = {
           competition_id: string | null
           note: string | null
           published: boolean
+          notify: boolean
           signed_at: string
           created_at: string
         };
@@ -428,6 +432,7 @@ export type Database = {
           competition_id?: string | null
           note?: string | null
           published?: boolean
+          notify?: boolean
           signed_at?: string
           created_at?: string
         };
@@ -439,6 +444,7 @@ export type Database = {
           competition_id?: string | null
           note?: string | null
           published?: boolean
+          notify?: boolean
           signed_at?: string
           created_at?: string
         };
@@ -449,7 +455,8 @@ export type Database = {
       notification_outbox: {
         Row: {
           id: string
-          match_id: string
+          match_id: string | null
+          url: string | null
           event_id: string | null
           kind: string
           title: string
@@ -460,7 +467,8 @@ export type Database = {
         };
         Insert: {
           id?: string
-          match_id: string
+          match_id?: string | null
+          url?: string | null
           event_id?: string | null
           kind: string
           title: string
@@ -471,7 +479,8 @@ export type Database = {
         };
         Update: {
           id?: string
-          match_id?: string
+          match_id?: string | null
+          url?: string | null
           event_id?: string | null
           kind?: string
           title?: string

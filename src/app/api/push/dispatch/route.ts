@@ -18,7 +18,7 @@ function isPushService(endpoint: string) {
 
 export async function POST() {
   const role = await getStaffRole();
-  if (role !== "admin" && role !== "mesario") return Response.json({ error: "Sem permissão" }, { status: 403 });
+  if (role !== "admin" && role !== "mesario" && role !== "redator") return Response.json({ error: "Sem permissão" }, { status: 403 });
 
   const secret = process.env.SUPABASE_SECRET_KEY;
   const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
@@ -49,7 +49,7 @@ export async function POST() {
   let sent = 0;
   const gone: string[] = [];
   for (const note of fresh) {
-    const payload = JSON.stringify({ title: note.title, body: note.body, tag: note.dedupe_key, url: `/jogos/${note.match_id}` });
+    const payload = JSON.stringify({ title: note.title, body: note.body, tag: note.dedupe_key, url: note.url ?? `/jogos/${note.match_id}` });
     for (let i = 0; i < subscriptions.length; i += 50) {
       await Promise.all(
         subscriptions.slice(i, i + 50).filter((s) => isPushService(s.endpoint)).map(async (s) => {

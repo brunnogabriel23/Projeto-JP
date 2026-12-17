@@ -1,7 +1,7 @@
 "use client";
 
 import { Handshake, Trophy, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Signing } from "@/lib/data/signings";
 
 const SEEN_KEY = "jp-signings-seen";
@@ -47,6 +47,9 @@ function Photo({ signing, className }: { signing: Signing; className: string }) 
 export function Signings({ items }: { items: Signing[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const [seen, setSeen] = useState<string[]>([]);
+  const [paused, setPaused] = useState(false);
+  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const held = useRef(false);
   useEffect(() => setSeen(readSeen()), []);
 
   const markSeen = useCallback((id: string) => {
@@ -73,22 +76,46 @@ export function Signings({ items }: { items: Signing[] }) {
     [items.length],
   );
 
-  // marca como visto, avança sozinho em 6 s e aceita as setas e o Esc
+  // marca como visto e aceita as setas e o Esc (o avanço automático vem da barra de progresso)
   useEffect(() => {
     if (open === null) return;
     markSeen(items[open].id);
-    const timer = setTimeout(() => go(1), 6000);
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
     };
     window.addEventListener("keydown", key);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", key);
-    };
+    return () => window.removeEventListener("keydown", key);
   }, [open, items, go, markSeen]);
+
+  // segurar o dedo pausa (como no Instagram); soltar continua; toque rápido troca de contratação
+  const holdStart = () => {
+    held.current = false;
+    holdTimer.current = setTimeout(() => {
+      held.current = true;
+      setPaused(true);
+    }, 200);
+  };
+  const holdEnd = () => {
+    if (holdTimer.current) clearTimeout(holdTimer.current);
+    holdTimer.current = null;
+    setPaused(false);
+  };
+  const tap = (delta: number) => {
+    if (held.current) {
+      held.current = false;
+      return;
+    }
+    go(delta);
+  };
+  const holdProps = {
+    onPointerDown: holdStart,
+    onPointerUp: holdEnd,
+    onPointerLeave: holdEnd,
+    onPointerCancel: holdEnd,
+    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+  };
 
   if (!items.length) return null;
   const current = open === null ? null : items[open];
@@ -113,17 +140,21 @@ export function Signings({ items }: { items: Signing[] }) {
           <div className="absolute inset-x-0 top-0 z-10 flex gap-1 p-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">
             {items.map((s, i) => (
               <span key={s.id} className="h-1 flex-1 overflow-hidden rounded-full bg-white/30">
-                <span className={`block h-full bg-white ${i < open ? "w-full" : i === open ? "jp-story-bar" : "w-0"}`} />
+                <span
+                  className={`block h-full bg-white ${i < open ? "w-full" : i === open ? "jp-story-bar" : "w-0"}`}
+                  style={i === open ? { animationPlayState: paused ? "paused" : "running" } : undefined}
+                  onAnimationEnd={i === open ? () => go(1) : undefined}
+                />
               </span>
             ))}
           </div>
-          <button type="button" onClick={close} aria-label="Fechar" className="absolute right-3 top-[calc(1.5rem+env(safe-area-inset-top))] z-20 flex size-11 items-center justify-center rounded-full bg-black/60">
+          <button type="button" onClick={() => { holdEnd(); close(); }} aria-label="Fechar" className="absolute right-3 top-[calc(1.5rem+env(safe-area-inset-top))] z-20 flex size-11 items-center justify-center rounded-full bg-black/60">
             <X aria-hidden />
           </button>
           <Photo signing={current} className="absolute inset-0 size-full" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-          <button type="button" aria-label="Anterior" onClick={() => go(-1)} className="absolute inset-y-0 left-0 w-1/3" />
-          <button type="button" aria-label="Próxima" onClick={() => go(1)} className="absolute inset-y-0 right-0 w-2/3" />
+          <button type="button" aria-label="Anterior" onClick={() => tap(-1)} {...holdProps} className="absolute inset-y-0 left-0 w-1/3 select-none [-webkit-touch-callout:none]" />
+          <button type="button" aria-label="Próxima" onClick={() => tap(1)} {...holdProps} className="absolute inset-y-0 right-0 w-2/3 select-none [-webkit-touch-callout:none]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 space-y-3 p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
             <Pill signing={current} big />
             <p className="text-sm font-bold uppercase tracking-wide text-accent">Reforço {current.competition ? `· ${current.competition.name}` : ""}</p>
