@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Photo } from "@/components/ui/Photo";
 import type { MatchData } from "@/lib/data/matches";
 import { playGoalSound, soundPreference, stopGoalSound } from "@/lib/utils/goalSound";
 import { minuteText } from "@/lib/utils/clock";
@@ -72,8 +73,7 @@ export function GoalCelebration({ data }: { data: MatchData }) {
           <i key={i} className="confetti" style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 10) * 0.12}s`, background: ["#ff4500", "#ffffff", "#f8b800"][i % 3] }} />
         ))}
       </span>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/escudo.png" alt="" className="goal-crest relative size-44" />
+      <Photo src="/escudo.png" alt="" width={176} eager className="goal-crest relative size-44" />
       <span role="alert" className="goal-word relative text-[22vw] font-black italic leading-none text-primary sm:text-9xl">GOOOL!</span>
       <span className="goal-info relative text-center">
         <span className="block text-3xl font-black">{scorer?.shirt_number && event.type !== "gol_contra" ? `${scorer.shirt_number} · ` : ""}{name}</span>

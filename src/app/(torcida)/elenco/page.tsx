@@ -10,28 +10,27 @@ import { getOwnTeam } from "@/lib/data/matches";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
+// voltar a esta aba em até 30 s abre na hora, sem buscar tudo de novo
+export const unstable_dynamicStaleTime = 30;
+
 export const metadata = { title: "Elenco" };
 
 export default async function ElencoPage() {
   await connection();
   if (!isSupabaseConfigured) return <NotConfigured />;
   const db = await createClient();
-  const team = await getOwnTeam(db);
-  const [players, stats] = team
+  const [team, favorites] = await Promise.all([getOwnTeam(db), db.rpc("get_favorite_results")]);
+  if (favorites.error) throw favorites.error;
+  const [players, stats, enrolled] = team
     ? await Promise.all([
         db.from("players").select("*").eq("team_id", team.id).order("shirt_number"),
         db.from("player_season_stats").select("*").eq("team_id", team.id),
+        db.from("competition_players").select("past_goals, past_games, competition:competitions!inner(id, name, season), player:players!inner(id, nickname, team_id)").eq("player.team_id", team.id),
       ])
-    : [{ data: [], error: null }, { data: [], error: null }];
-  if (players.error || stats.error) throw players.error ?? stats.error;
-  const favorites = await db.rpc("get_favorite_results");
-  if (favorites.error) throw favorites.error;
+    : [{ data: [], error: null }, { data: [], error: null }, { data: [], error: null }];
+  if (players.error || stats.error || enrolled.error) throw players.error ?? stats.error ?? enrolled.error;
   const squad = (players.data ?? []).filter((p) => p.active);
 
-  const enrolled = team
-    ? await db.from("competition_players").select("past_goals, past_games, competition:competitions!inner(id, name, season), player:players!inner(id, nickname, team_id)").eq("player.team_id", team.id)
-    : { data: [], error: null };
-  if (enrolled.error) throw enrolled.error;
   const rows = enrolled.data ?? [];
   const competitions = [...new Map(rows.map((r) => [r.competition.id, r.competition])).values()].sort((a, b) => b.season - a.season);
 

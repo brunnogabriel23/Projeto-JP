@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Card } from "@/components/ui";
+import { Photo } from "@/components/ui/Photo";
 import type { MatchData } from "@/lib/data/matches";
 import { formatDate } from "@/lib/utils/dates";
 import { instagramLink, youtubeEmbed } from "@/lib/utils/media";
@@ -119,8 +120,7 @@ export function Gallery({ items }: { items: { id: string; url: string; caption: 
       {items.map((m) => (
         <li key={m.id}>
           <a href={m.url} target="_blank" rel="noreferrer">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={m.url} alt={m.caption ?? "Foto"} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+            <Photo src={m.url} alt={m.caption ?? "Foto"} width={320} sizes="(max-width: 36rem) 50vw, 17rem" className="aspect-square w-full rounded-xl object-cover" />
           </a>
         </li>
       ))}

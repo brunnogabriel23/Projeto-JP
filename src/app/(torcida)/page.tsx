@@ -20,14 +20,12 @@ export default async function InicioPage() {
   if (!isSupabaseConfigured) return <NotConfigured />;
 
   const db = await createClient();
-  const team = await getOwnTeam(db);
-  const matches = team ? await getClubMatches(db, team.id) : [];
+  const [team, exact] = await Promise.all([getOwnTeam(db), db.rpc("get_exact_ranking", { p_limit: 50 })]);
+  if (exact.error) throw exact.error;
+  const [matches, tournaments] = team ? await Promise.all([getClubMatches(db, team.id), getTournaments(db, team.id)]) : [[], []];
   const live = matches.filter((m) => isLive(m.status));
   const upcoming = matches.filter((m) => m.status === "pre_jogo" || m.status === "adiado").reverse();
   const results = matches.filter((m) => m.status === "encerrado");
-  const tournaments = team ? await getTournaments(db, team.id) : [];
-  const exact = await db.rpc("get_exact_ranking", { p_limit: 50 });
-  if (exact.error) throw exact.error;
   const next = upcoming.find((m) => m.status === "pre_jogo" && countdownLabel(m.kickoff_at) !== "A confirmar");
 
   const rivalId = next && team ? (next.home_team_id === team.id ? next.away_team_id : next.home_team_id) : null;

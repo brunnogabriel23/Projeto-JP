@@ -5,17 +5,16 @@ export type Athlete = { id: string; nickname: string; goals: number; assists: nu
 
 /** Atletas do clube por campeonato: números de antes do app somados aos lances registrados nele. */
 export async function getCompetitionAthletes(db: SupabaseClient<Database>, teamId: string) {
-  const [enrolled, events, starters, craque] = await Promise.all([
+  const [enrolled, events, starters, craque, players] = await Promise.all([
     db.from("competition_players").select("competition_id, past_goals, past_games, past_assists, past_mvp, player:players!inner(id, nickname, team_id)").eq("player.team_id", teamId),
     db.from("match_events").select("type, player_id, assist_player_id, player_in_id, match_id, match:matches!inner(competition_id)").eq("team_id", teamId).in("type", ["gol", "gol_penalti", "substituicao"]),
     db.from("match_lineups").select("player_id, match_id, match:matches!inner(competition_id, status)").eq("team_id", teamId).eq("role", "titular"),
     db.rpc("get_craque_awards"),
+    db.from("players").select("id, nickname").eq("team_id", teamId),
   ]);
-  const failed = enrolled.error ?? events.error ?? starters.error ?? craque.error;
+  const failed = enrolled.error ?? events.error ?? starters.error ?? craque.error ?? players.error;
   if (failed) throw failed;
-  const players = await db.from("players").select("id, nickname").eq("team_id", teamId);
-  if (players.error) throw players.error;
-  const name = new Map(players.data.map((p) => [p.id, p.nickname]));
+  const name = new Map((players.data ?? []).map((p) => [p.id, p.nickname]));
 
   const result = new Map<string, Map<string, Athlete & { played: Set<string> }>>();
   function athlete(competition: string | null, id: string | null) {

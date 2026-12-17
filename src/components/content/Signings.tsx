@@ -2,6 +2,7 @@
 
 import { Handshake, Trophy, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Photo as Picture } from "@/components/ui/Photo";
 import type { Signing } from "@/lib/data/signings";
 
 const SEEN_KEY = "jp-signings-seen";
@@ -20,12 +21,10 @@ function Pill({ signing, big = false }: { signing: Signing; big?: boolean }) {
   const box = big ? "size-9" : "size-6";
   return (
     <span className={`flex items-center justify-center gap-2 rounded-full bg-black/70 ${big ? "px-3 py-1.5" : "px-2.5 py-1"}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/escudo.png" alt="Jovem Plan" className={`${box} object-contain`} />
+      <Picture src="/escudo.png" alt="Jovem Plan" width={36} eager className={`${box} object-contain`} />
       <Handshake aria-hidden className={`${big ? "size-6" : "size-4"} text-win`} />
       {logo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={logo} alt={signing.competition?.name ?? "Campeonato"} className={`${box} object-contain`} />
+        <Picture src={logo} alt={signing.competition?.name ?? "Campeonato"} width={36} eager className={`${box} object-contain`} />
       ) : (
         <Trophy aria-hidden className={`${big ? "size-6" : "size-4"} text-accent`} />
       )}
@@ -33,10 +32,9 @@ function Pill({ signing, big = false }: { signing: Signing; big?: boolean }) {
   );
 }
 
-function Photo({ signing, className }: { signing: Signing; className: string }) {
+function Photo({ signing, className, full = false }: { signing: Signing; className: string; full?: boolean }) {
   return signing.photo_url ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={signing.photo_url} alt={signing.player_name} className={`${className} object-cover object-top`} />
+    <Picture src={signing.photo_url} alt={signing.player_name} width={full ? 640 : 76} sizes={full ? "100vw" : undefined} eager className={`${className} object-cover object-top`} />
   ) : (
     <span className={`${className} flex items-center justify-center bg-surface-2 text-2xl font-black text-muted`}>
       {signing.player_name.slice(0, 1).toUpperCase()}
@@ -151,7 +149,7 @@ export function Signings({ items }: { items: Signing[] }) {
           <button type="button" onClick={() => { holdEnd(); close(); }} aria-label="Fechar" className="absolute right-3 top-[calc(1.5rem+env(safe-area-inset-top))] z-20 flex size-11 items-center justify-center rounded-full bg-black/60">
             <X aria-hidden />
           </button>
-          <Photo signing={current} className="absolute inset-0 size-full" />
+          <Photo key={current.id} full signing={current} className="absolute inset-0 size-full" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
           <button type="button" aria-label="Anterior" onClick={() => tap(-1)} {...holdProps} className="absolute inset-y-0 left-0 w-1/3 select-none [-webkit-touch-callout:none]" />
           <button type="button" aria-label="Próxima" onClick={() => tap(1)} {...holdProps} className="absolute inset-y-0 right-0 w-2/3 select-none [-webkit-touch-callout:none]" />

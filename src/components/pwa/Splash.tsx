@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Photo } from "@/components/ui/Photo";
 
 // A abertura só aparece quando o app é aberto pelo ícone (instalado), uma vez por abertura.
 // O script em linha marca <html> antes de a página aparecer, para não piscar no navegador comum.
@@ -21,8 +22,7 @@ export function Splash() {
   const letters = "JOVEM PLAN".split("");
   return (
     <div className="splash" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="splash-crest" src="/escudo.png" alt="" />
+      <Photo className="splash-crest" src="/escudo.png" alt="" width={176} eager />
       <div className="splash-name">
         {letters.map((c, i) => (
           <span key={i} style={{ animationDelay: `${0.9 + i * 0.07}s` }}>{c === " " ? " " : c}</span>
