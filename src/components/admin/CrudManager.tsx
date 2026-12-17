@@ -26,6 +26,8 @@ export type Resource = {
   order: string;
   describe: (row: Row, name: (field: string, value: unknown) => string) => string;
   prepare?: (values: Row, isNew: boolean) => Row;
+  /** roda depois de salvar (ex.: disparar as notificações na fila) */
+  afterSave?: () => void;
 };
 
 export type Row = Record<string, unknown>;
@@ -109,6 +111,7 @@ export function CrudManager({ resource }: { resource: Resource }) {
       const { error: failure } = await query;
       if (failure) throw new Error(failure.code === "23505" ? "Já existe um registro igual (nome ou número repetido)." : failure.message);
       setEditing(null);
+      resource.afterSave?.();
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Não salvou.");

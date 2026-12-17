@@ -22,7 +22,7 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind 4 (cor primária `#ff
 - `supabase/` migrações SQL numeradas; `INSTALAR.sql` é para instalação nova do zero e **não inclui 17–19** (aplicar à parte numa instalação nova)
 
 ## Banco (Supabase)
-Projeto `SofasCore_JovemPlan`. Migrações já aplicadas: 01 a 19 (a 20, `20_contratacoes.sql`, entregue em 14/12: confirmar com o dono se já rodou). Novas migrações: criar `21_...sql`, sempre reexecutáveis (idempotentes), e entregar ao dono para colar no SQL Editor. Não há CLI do Supabase configurada.
+Projeto `SofasCore_JovemPlan`. Migrações já aplicadas: 01 a 19 (20 = contratações, 21 = avisos de notícia em destaque e contratações, entregue em 14/12: confirmar com o dono se já rodou). Novas migrações: criar `22_...sql`, sempre reexecutáveis (idempotentes), e entregar ao dono para colar no SQL Editor. Não há CLI do Supabase configurada.
 
 ## Publicação (fluxo combinado)
 1. Alterações → nova branch no GitHub (ex.: `novidades`) → Vercel cria link de **Preview** com dados reais.
@@ -38,8 +38,11 @@ Repositório: `brunnogabriel23/Projeto-JP`. Site: https://projeto-jp.vercel.app 
 - Antes de usar a Mesa num jogo real, testar com um amistoso de teste e apagar depois.
 - Não testado com dados reais ainda: aba Destaques, Confrontos, selos de Craque, botão de compartilhar o palpite em celular.
 
+## Barra de baixo
+`BottomNav.tsx`: barra flutuante preta arredondada com UMA pílula laranja na aba ativa; só a aba ativa (ou sob o dedo) mostra o nome. A pílula se move só com `translate`/`scale` (GPU, sem recalcular layout) e, durante o arrasto, a posição é escrita direto no elemento via ref, 1:1 com o dedo (sem React a cada movimento). Estica com a velocidade do dedo (efeito de gota). Soltar encaixa e navega (`router.push`). Texto fica branco enquanto arrasta e preto em repouso. Teclado/leitor de tela usam o link normal.
+
 ## Contratações (faixa estilo stories em /noticias)
-Tabela `signings` (SQL 20), cadastro no admin em Redação → Contratações, `src/components/content/Signings.tsx` e `src/lib/data/signings.ts`. Mostra escudo da Jovem Plan + aperto de mão + logo do campeonato (`competitions.logo_url`); some após 7 dias.
+Tabela `signings` (SQL 20), cadastro no admin em Redação → Contratações, `src/components/content/Signings.tsx` e `src/lib/data/signings.ts`. Mostra escudo da Jovem Plan + aperto de mão + logo do campeonato (`competitions.logo_url`); some após 7 dias. Segurar o dedo pausa a tela cheia (Instagram). Avisos push: caixinha "Destaque" na notícia e "Avisar" na contratação enfileiram em `notification_outbox` (SQL 21); o admin chama `/api/push/dispatch` ao salvar (`afterSave` do Resource).
 
 ## Pendências (próxima atualização)
 1. Ícone do app: já é o escudo sobre fundo preto (`public/icons/`). Se o dono disser que "continua igual", é cache do iPhone: apagar o app da tela inicial e adicionar de novo. Só refazer se ele pedir um visual diferente.
