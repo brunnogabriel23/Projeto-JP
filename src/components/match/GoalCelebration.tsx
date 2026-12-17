@@ -66,7 +66,7 @@ export function GoalCelebration({ data }: { data: MatchData }) {
   }
 
   return (
-    <button type="button" onClick={() => { stopGoalSound(); setGoal(null); }} aria-label={`Gol do ${club.name}. Toque para fechar`} className="goal fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 overflow-hidden bg-black px-4">
+    <button type="button" onClick={() => { stopGoalSound(); setGoal(null); }} aria-label={`Gol do ${club.name}. Toque para fechar`} className="goal fixed inset-0 z-50 flex flex-col items-center text-white justify-center gap-3 overflow-hidden bg-black px-4">
       <span aria-hidden className="goal-rays" />
       <span aria-hidden>
         {Array.from({ length: 40 }, (_, i) => (
@@ -77,7 +77,7 @@ export function GoalCelebration({ data }: { data: MatchData }) {
       <span role="alert" className="goal-word relative text-[22vw] font-black italic leading-none text-primary sm:text-9xl">GOOOL!</span>
       <span className="goal-info relative text-center">
         <span className="block text-3xl font-black">{scorer?.shirt_number && event.type !== "gol_contra" ? `${scorer.shirt_number} · ` : ""}{name}</span>
-        <span className="block text-lg text-muted">{minuteText(event.minute, event.stoppage_minute)}</span>
+        <span className="block text-lg text-[#c4c4c4]">{minuteText(event.minute, event.stoppage_minute)}</span>
         <span className="mt-3 block rounded-xl bg-primary px-5 py-2 text-2xl font-black text-black">{score}</span>
       </span>
     </button>

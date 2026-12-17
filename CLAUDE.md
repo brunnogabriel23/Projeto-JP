@@ -156,6 +156,14 @@ Repositório: `brunnogabriel23/Projeto-JP` (atualmente **Public**; ele pode pref
 
 ---
 
+### Tema claro/escuro e Configurações
+- Engrenagem no cabeçalho abre `/configuracoes`: Notificações (`PushButton`) e Aparência (Automático/Claro/Escuro, `components/settings/ThemeSelector.tsx`).
+- **Claro é o padrão**; o escuro vem de `html[data-theme="dark"]` em `globals.css`. A escolha fica em `localStorage["jp-mode"]`; o script no `<head>` (`lib/theme.ts`, `themeScript`) aplica antes da página aparecer e segue o celular no modo Automático.
+- A troca usa a animação de líquido (View Transitions, `changeMode` em `lib/theme.ts`).
+- Continuam pretos nos dois temas: barra de baixo, abertura, comemoração de gol, contratação em tela cheia e a faixa da barra de status do iPhone. Neles use cores fixas (`text-white`, `text-[#c4c4c4]`), não `text-fg`/`text-muted`.
+
+---
+
 ## 10. Custos e crescimento (conversa de 14/12)
 
 Hoje tudo roda nos planos gratuitos. Para mais torcedores: **Supabase Pro ≈ US$ 25/mês** (≈ R$ 139 com dólar a R$ 5,55) é o primeiro passo — evita pausa do banco por inatividade, dá backup diário, 250 GB de tráfego, 8 GB de banco. **Vercel Pro ≈ US$ 20/mês** só se o app virar comercial (o Hobby é para uso não comercial) ou aparecerem limites. O tráfego (fotos de jogadores, notícias, escudos) é o que mais consome. Domínio próprio `.com.br` ≈ R$ 40/ano (estimativa). Valores mudam; conferir nas páginas oficiais antes de assinar.

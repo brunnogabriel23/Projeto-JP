@@ -134,7 +134,7 @@ export function Signings({ items }: { items: Signing[] }) {
       </ul>
 
       {current && open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={`Contratação: ${current.player_name}`} className="fixed inset-0 z-[60] flex flex-col bg-black">
+        <div role="dialog" aria-modal="true" aria-label={`Contratação: ${current.player_name}`} className="fixed inset-0 z-[60] flex flex-col bg-black text-white">
           <div className="absolute inset-x-0 top-0 z-10 flex gap-1 p-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">
             {items.map((s, i) => (
               <span key={s.id} className="h-1 flex-1 overflow-hidden rounded-full bg-white/30">
@@ -157,7 +157,7 @@ export function Signings({ items }: { items: Signing[] }) {
             <Pill signing={current} big />
             <p className="text-sm font-bold uppercase tracking-wide text-accent">Reforço {current.competition ? `· ${current.competition.name}` : ""}</p>
             <h2 className="text-3xl font-black leading-tight">{current.player_name}</h2>
-            {current.position && <p className="text-lg text-muted">{current.position}</p>}
+            {current.position && <p className="text-lg text-[#c4c4c4]">{current.position}</p>}
             {current.note && <p className="text-base">{current.note}</p>}
           </div>
         </div>

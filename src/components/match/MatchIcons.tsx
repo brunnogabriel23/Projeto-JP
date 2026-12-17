@@ -49,7 +49,7 @@ function Count({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <span className="relative inline-flex">
       {children}
-      {n > 1 && <b className="absolute -bottom-1 -right-1.5 rounded-full bg-black px-[3px] text-[9px] leading-[11px] ring-1 ring-white/70">{n}</b>}
+      {n > 1 && <b className="absolute -bottom-1 -right-1.5 rounded-full bg-black px-[3px] text-[9px] text-white leading-[11px] ring-1 ring-white/70">{n}</b>}
     </span>
   );
 }

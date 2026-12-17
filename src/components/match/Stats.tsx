@@ -16,7 +16,7 @@ export function Stats({ data }: { data: MatchData }) {
   const away = stats.find((s) => s.team_id === match.away_team_id);
   if (!home && !away && !momentum.length) return <EmptyState title="Sem estatísticas ainda" text="Elas aparecem durante o jogo." />;
 
-  const color = (own: boolean) => (own ? "bg-primary" : "bg-white");
+  const color = (own: boolean) => (own ? "bg-primary" : "bg-fg");
   const homeColor = color(match.home.is_own_club);
   const awayColor = color(match.away.is_own_club);
   const peak = Math.max(1, ...momentum.flatMap((m) => [m.home_pressure, m.away_pressure]));
