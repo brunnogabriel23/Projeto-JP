@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { shrinkImage } from "@/lib/utils/shrinkImage";
 import { Sheet } from "./Sheet";
 
 export type Field = {
@@ -40,7 +41,8 @@ const toLocalInput = (iso: string) => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 };
 
-export async function uploadImage(bucket: string, file: File) {
+export async function uploadImage(bucket: string, original: File) {
+  const file = await shrinkImage(original);
   const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
   const path = `${crypto.randomUUID()}.${ext}`;
   const storage = db().storage.from(bucket);

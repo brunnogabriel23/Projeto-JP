@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Card, EmptyState } from "@/components/ui";
+import { Photo } from "@/components/ui/Photo";
 import type { Views } from "@/types/database";
 
 export function Avatar({ url, number, size = 44 }: { url: string | null; number: number | null; size?: number }) {
   const style = { width: size, height: size, fontSize: size * 0.38 };
   return url ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={url} alt="" loading="lazy" style={style} className="shrink-0 rounded-full object-cover" />
+    <Photo src={url} alt="" width={size} style={style} className="shrink-0 rounded-full object-cover" />
   ) : (
     <span style={style} className="flex shrink-0 items-center justify-center rounded-full bg-primary font-black text-black">{number}</span>
   );

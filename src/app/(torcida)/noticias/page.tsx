@@ -9,14 +9,20 @@ import { listSignings } from "@/lib/data/signings";
 import { createClient } from "@/lib/supabase/server";
 import { categoryLabel } from "@/lib/utils/labels";
 
+// voltar a esta aba em até 30 s abre na hora, sem buscar tudo de novo
+export const unstable_dynamicStaleTime = 30;
+
 export const metadata = { title: "Notícias" };
 
 export default async function NoticiasPage() {
   await connection();
   if (!isSupabaseConfigured) return <NotConfigured />;
-  const { data, error } = await (await createClient()).from("news").select("*").eq("published", true).order("published_at", { ascending: false }).limit(60);
+  const db = await createClient();
+  const [{ data, error }, signings] = await Promise.all([
+    db.from("news").select("*").eq("published", true).order("published_at", { ascending: false }).limit(60),
+    listSignings(),
+  ]);
   if (error) throw error;
-  const signings = await listSignings();
 
   return (
     <>

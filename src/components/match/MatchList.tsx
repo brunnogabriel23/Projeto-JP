@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EmptyState } from "@/components/ui";
 import { Crest } from "@/components/ui/Crest";
+import { Photo } from "@/components/ui/Photo";
 import type { MatchSummary } from "@/lib/data/matches";
 import { isLive, statusLabel } from "@/lib/utils/clock";
 import { formatShortDate, formatTime } from "@/lib/utils/dates";
@@ -59,8 +60,7 @@ export function MatchList({ matches, teamId }: { matches: MatchSummary[]; teamId
                 <div className="mb-3 flex items-center gap-3">
                   <span className="flex w-16 shrink-0 justify-center">
                     {logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element -- a URL vem do cadastro
-                      <img src={logo} alt="" className="size-10 object-contain" />
+                      <Photo src={logo} alt="" width={40} className="size-10 object-contain" />
                     ) : (
                       <Trophy aria-hidden className="size-9 text-accent" />
                     )}

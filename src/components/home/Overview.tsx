@@ -2,6 +2,7 @@ import { ChevronRight, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Card } from "@/components/ui";
 import { Crest } from "@/components/ui/Crest";
+import { Photo } from "@/components/ui/Photo";
 import type { MatchSummary, Tournament } from "@/lib/data/matches";
 import { countdownLabel, formatKickoff } from "@/lib/utils/dates";
 
@@ -76,8 +77,7 @@ export function Tournaments({ list }: { list: Tournament[] }) {
         {list.map((t) => (
           <li key={t.name} className={`flex items-center gap-3 rounded-xl p-3 ${t.champion ? "border-2 border-amber-400 shadow-[0_0_14px_rgb(251_191_36/0.35)]" : "border-2 border-transparent"}`}>
             {t.logo ? (
-              // eslint-disable-next-line @next/next/no-img-element -- a URL vem do cadastro
-              <img src={t.logo} alt="" className="size-10 shrink-0 object-contain" />
+              <Photo src={t.logo} alt="" width={40} className="size-10 shrink-0 object-contain" />
             ) : (
               <Trophy aria-hidden className={`size-10 shrink-0 p-1.5 ${t.champion ? "text-amber-400" : "text-muted"}`} />
             )}

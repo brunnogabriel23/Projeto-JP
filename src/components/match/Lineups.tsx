@@ -1,4 +1,5 @@
 import { Card, EmptyState } from "@/components/ui";
+import { Photo } from "@/components/ui/Photo";
 import { Tabs } from "@/components/ui/Tabs";
 import type { MatchData } from "@/lib/data/matches";
 import { formations } from "@/lib/utils/formations";
@@ -62,8 +63,7 @@ function TeamLineup({ data, club }: { data: MatchData; club: MatchData["match"][
                 <span className="relative">
                   {p?.photo_url ? (
                     <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.photo_url} alt={p.nickname} loading="lazy" className={`size-11 rounded-full border-2 bg-neutral-800 object-cover ${club.is_own_club ? "border-primary" : "border-white"}`} />
+                      <Photo src={p.photo_url} alt={p.nickname} width={44} className={`size-11 rounded-full border-2 bg-neutral-800 object-cover ${club.is_own_club ? "border-primary" : "border-white"}`} />
                       {p.shirt_number != null && (
                         <span className="absolute -bottom-1 -left-1.5 flex min-w-5 items-center justify-center rounded-full border border-black bg-black px-1 text-[11px] font-black leading-5 text-white">{p.shirt_number}</span>
                       )}
