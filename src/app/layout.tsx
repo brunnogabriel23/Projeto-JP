@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Splash, splashScript } from "@/components/pwa/Splash";
 import { RegisterServiceWorker } from "@/components/pwa/RegisterServiceWorker";
 import { brand } from "@/lib/brand";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,6 +22,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh antialiased">
         <script dangerouslySetInnerHTML={{ __html: splashScript }} />
         <Splash />

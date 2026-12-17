@@ -73,7 +73,7 @@ function TeamLineup({ data, club }: { data: MatchData; club: MatchData["match"][
                   )}
                   <PlayerMarks playerId={l.player_id} events={events} className="absolute -top-2 left-[72%] z-10 w-16 flex-wrap" />
                 </span>
-                <span className="mt-0.5 max-w-full truncate rounded bg-black/80 px-1 text-xs font-bold">
+                <span className="mt-0.5 max-w-full truncate rounded bg-black/80 px-1 text-xs font-bold text-white">
                   {p?.nickname}{l.is_captain ? " (C)" : ""}{left ? " ↓" : ""}
                 </span>
               </li>

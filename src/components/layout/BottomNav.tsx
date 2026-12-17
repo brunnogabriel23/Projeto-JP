@@ -52,7 +52,8 @@ export function BottomNav() {
   }, [index]);
 
   const rest = pending ?? index;
-  const lens = hover ?? rest;
+  // fora das 4 abas (ex.: Configurações) nenhuma fica marcada, porque a pílula some
+  const lens = hover ?? (found >= 0 || pending !== null ? rest : -1);
   const restRef = useRef(rest);
   restRef.current = rest;
 
@@ -190,7 +191,7 @@ export function BottomNav() {
                 onClick={(e) => {
                   if (e.detail > 0) e.preventDefault();
                 }}
-                className={`relative flex h-[3.25rem] items-center justify-center rounded-full transition-colors duration-150 ${on ? (pressed ? "text-white" : "text-black") : "text-muted"}`}
+                className={`relative flex h-[3.25rem] items-center justify-center rounded-full transition-colors duration-150 ${on ? (pressed ? "text-white" : "text-black") : "text-[#c4c4c4]"}`}
               >
                 <Icon aria-hidden className="size-6 transition-transform duration-200" style={{ transform: on ? "translateY(-8px)" : "none" }} strokeWidth={on ? 2.5 : 2} />
                 <span
