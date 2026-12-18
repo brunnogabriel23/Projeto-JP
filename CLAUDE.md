@@ -38,6 +38,7 @@ Next.js 16 (App Router, componentes de servidor + cliente) · React 19 · TypeSc
 
 **Central do jogo** — `src/components/match/`
 - `MatchCenter.tsx`: abas **Lances, Escalação, Estatísticas, Bolão, Confrontos**
+- **Formato do campeonato**: Liga (uma tabela) ou Copa (tabela por grupo + tabela geral). O mata-mata é cadastrado à mão (jogos com "Fase" e sem contar para a tabela) e aparece na aba **Mata-mata** (`components/content/Knockout.tsx`)
 - Escalação de **Fut 9** (Copa Monjolo Veteranos, goleiro + 8): esquemas de 9 vagas em `lib/utils/formations.ts` (aparecem como "· Fut 9" no editor); o `LineupEditor` mostra 9 ou 11 vagas conforme o esquema
 - `Lineups.tsx` (campo + reservas, foto do jogador no círculo com número como etiqueta; sem foto = bolinha laranja com número)
 - `MatchIcons.tsx`: `PlayerMarks` e `MarksLegend` (bola = gol, bola no gol = pênalti, chuteira = assistência, cartões; **segundo amarelo = amarelo + vermelho com o vermelho em destaque**)
@@ -78,7 +79,9 @@ Storage (buckets): `escudos`, `jogadores`, `noticias`, `partidas` (Admin envia e
 - 01–19: base, equipe, alertas, craque, inicio, favoritos, resultados, bolão, dados da Copa Amazon, alertas com nome do atleta (17), assistências (18), prêmios de Craque (19)
 - **20** `20_contratacoes.sql` — tabela `signings` (faixa de contratações)
 - **21** `21_avisos_noticias_contratacoes.sql` — `news.featured`, `signings.notify`, `notification_outbox` aceita `url` e jogo nulo, tipos `noticia`/`contratacao`, gatilhos que enfileiram o aviso
-- `INSTALAR.sql` é para instalação nova do zero e **não inclui 17–21**.
+- 22 e 23 (elenco e jogos da Copa Monjolo) foram rodados pelo dono e **não estão no repositório**
+- **24** `24_copa_e_liga.sql` — `competitions.format` (`liga` | `copa`), `competition_teams.group_name`, `standings_view` com `group_name`, `group_position` e `format` (sem rebaixamento; `qualification_spots` = classificados ao mata-mata na Liga, por grupo na Copa); Grupo B da Copa Monjolo
+- `INSTALAR.sql` é para instalação nova do zero e **não inclui 17–24**.
 - Novas migrações: criar `22_...sql`, sempre **reexecutáveis (idempotentes)**, e entregar ao dono para colar no SQL Editor. Confirmar com ele se 20 e 21 já foram rodadas antes de depender delas.
 
 ---
