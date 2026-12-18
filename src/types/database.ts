@@ -9,16 +9,19 @@ export type Database = {
           competition_id: string
           team_id: string
           points_adjustment: number
+          group_name: string | null
         };
         Insert: {
           competition_id: string
           team_id: string
           points_adjustment?: number
+          group_name?: string | null
         };
         Update: {
           competition_id?: string
           team_id?: string
           points_adjustment?: number
+          group_name?: string | null
         };
         Relationships: [
           { foreignKeyName: "competition_teams_competition_id_fkey"; columns: ["competition_id"]; isOneToOne: false; referencedRelation: "competitions"; referencedColumns: ["id"] },
@@ -36,6 +39,7 @@ export type Database = {
           points_draw: number
           qualification_spots: number
           relegation_spots: number
+          format: string
           created_at: string
           is_champion: boolean
           logo_url: string | null
@@ -50,6 +54,7 @@ export type Database = {
           points_draw?: number
           qualification_spots?: number
           relegation_spots?: number
+          format?: string
           created_at?: string
           is_champion?: boolean
           logo_url?: string | null
@@ -64,6 +69,7 @@ export type Database = {
           points_draw?: number
           qualification_spots?: number
           relegation_spots?: number
+          format?: string
           created_at?: string
           is_champion?: boolean
           logo_url?: string | null
@@ -906,7 +912,10 @@ export type Database = {
           crest_url: string | null
           is_own_club: boolean | null
           position: number | null
+          group_name: string | null
+          group_position: number | null
           total: number | null
+          format: string | null
           zone: string | null
         };
         Relationships: [
