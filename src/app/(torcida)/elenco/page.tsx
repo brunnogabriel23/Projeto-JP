@@ -6,6 +6,7 @@ import { Rival } from "@/components/home/Rival";
 import { PageTitle } from "@/components/ui";
 import { NotConfigured } from "@/components/ui/NotConfigured";
 import { Tabs } from "@/components/ui/Tabs";
+import { type Athlete, getCompetitionAthletes } from "@/lib/data/competitions";
 import { getOwnTeam } from "@/lib/data/matches";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -32,6 +33,7 @@ export default async function ElencoPage() {
   const squad = (players.data ?? []).filter((p) => p.active);
 
   const rows = enrolled.data ?? [];
+  const athletes = team ? await getCompetitionAthletes(db, team.id) : new Map<string, Athlete[]>();
   const competitions = [...new Map(rows.map((r) => [r.competition.id, r.competition])).values()].sort((a, b) => b.season - a.season);
 
   // temporada = a mais recente com jogos (0 = amistosos, só se não houver outra)
@@ -46,7 +48,7 @@ export default async function ElencoPage() {
           ...competitions.map((c) => ({
             id: c.id,
             label: c.name,
-            content: <Rival title={`Elenco na ${c.name}`} coach={null} players={rows.filter((r) => r.competition.id === c.id).map((r) => ({ id: r.player.id, nickname: r.player.nickname, past_goals: r.past_goals, past_games: r.past_games }))} />,
+            content: <Rival title={`Elenco na ${c.name}`} coach={null} players={(athletes.get(c.id) ?? []).map((a) => ({ id: a.id, nickname: a.nickname, past_goals: a.goals, past_games: a.games }))} />,
           })),
           { id: "elenco", label: "Jogadores", content: <FavoriteSquad players={squad} /> },
           { id: "preferidos", label: "Preferidos", content: <FavoriteResults rows={favorites.data ?? []} players={players.data ?? []} /> },

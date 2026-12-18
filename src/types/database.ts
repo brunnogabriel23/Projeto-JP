@@ -554,6 +554,27 @@ export type Database = {
           { foreignKeyName: "player_ratings_user_id_fkey"; columns: ["user_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ];
       };
+      player_of_month_votes: {
+        Row: {
+          month: string
+          user_id: string
+          player_id: string
+          created_at: string
+        };
+        Insert: {
+          month: string
+          user_id: string
+          player_id: string
+          created_at?: string
+        };
+        Update: {
+          month?: string
+          user_id?: string
+          player_id?: string
+          created_at?: string
+        };
+        Relationships: [];
+      };
       best_player_votes: {
         Row: {
           match_id: string
@@ -936,6 +957,12 @@ export type Database = {
       get_favorite_partial: { Args: Record<PropertyKey, never>; Returns: { player_id: string; fans: number }[] };
       close_fan_season: { Args: Record<PropertyKey, never>; Returns: number };
       get_favorite_results: { Args: Record<PropertyKey, never>; Returns: { season: number; player_id: string; fans: number }[] };
+      pom_window: { Args: { p_month: string }; Returns: { opens: string; closes: string }[] };
+      get_pom_candidates: { Args: { p_month: string }; Returns: { player_id: string; games: number; goals: number }[] };
+      vote_player_of_month: { Args: { p_month: string; p_player: string }; Returns: undefined };
+      get_pom_votes: { Args: { p_month: string }; Returns: { player_id: string; votes: number }[] };
+      get_pom_winners: { Args: Record<PropertyKey, never>; Returns: { month: string; player_id: string; votes: number }[] };
+      queue_pom_notice: { Args: Record<PropertyKey, never>; Returns: number };
       get_craque_awards: { Args: Record<PropertyKey, never>; Returns: { competition_id: string; player_id: string; awards: number }[] };
       get_exact_ranking: { Args: { p_limit?: number }; Returns: { user_id: string; nickname: string; exact_hits: number; guesses: number }[] };
       get_fan_ranking: { Args: { p_limit?: number }; Returns: { user_id: string; nickname: string; total_points: number; exact_hits: number; guesses: number }[] };

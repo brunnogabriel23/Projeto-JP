@@ -1,7 +1,9 @@
 import { connection } from "next/server";
 import { ExactRanking } from "@/components/fan/ExactRanking";
 import { AutoRefresh } from "@/components/home/AutoRefresh";
+import { Calendar } from "@/components/home/Calendar";
 import { NextMatch, Performance, RecentForm, Tournaments } from "@/components/home/Overview";
+import { PlayerOfMonth } from "@/components/home/PlayerOfMonth";
 import { Rival } from "@/components/home/Rival";
 import { MatchCard } from "@/components/match/MatchCard";
 import { MatchList } from "@/components/match/MatchList";
@@ -52,10 +54,12 @@ export default async function InicioPage() {
     <>
       <h1 className="sr-only">Jovem Plan</h1>
       <AutoRefresh live={live.length > 0} kickoffs={upcoming.map((m) => m.kickoff_at)} />
+      <PlayerOfMonth />
       <Tabs
         tabs={[
           { id: "detalhes", label: "Detalhes", content: details },
           { id: "partidas", label: "Partidas", content: team ? <MatchList matches={matches} teamId={team.id} /> : null },
+          { id: "calendario", label: "Calendário", content: team ? <Calendar matches={matches} teamId={team.id} /> : null },
           { id: "bolao", label: "Bolão", content: <ExactRanking rows={exact.data ?? []} /> },
         ]}
       />
