@@ -38,6 +38,7 @@ Next.js 16 (App Router, componentes de servidor + cliente) · React 19 · TypeSc
 
 **Central do jogo** — `src/components/match/`
 - `MatchCenter.tsx`: abas **Lances, Escalação, Estatísticas, Bolão, Confrontos**
+- Escalação de **Fut 9** (Copa Monjolo Veteranos, goleiro + 8): esquemas de 9 vagas em `lib/utils/formations.ts` (aparecem como "· Fut 9" no editor); o `LineupEditor` mostra 9 ou 11 vagas conforme o esquema
 - `Lineups.tsx` (campo + reservas, foto do jogador no círculo com número como etiqueta; sem foto = bolinha laranja com número)
 - `MatchIcons.tsx`: `PlayerMarks` e `MarksLegend` (bola = gol, bola no gol = pênalti, chuteira = assistência, cartões; **segundo amarelo = amarelo + vermelho com o vermelho em destaque**)
 - `Extras.tsx`: `HeadToHead` ("Confronto direto", dentro de Estatísticas, limitado a 5) e `Confrontos` (retrospecto V/E/D, gols, % de aproveitamento, jogos anteriores com link para `/jogos/[id]`)
